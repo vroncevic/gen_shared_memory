@@ -10,7 +10,7 @@ The README is used to introduce the modules and provide instructions on
 how to install the modules, any machine dependencies it may have and any
 other information that should be provided before the modules are installed.
 
-[![gen_shared_memory python checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_python_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_python_checker.yml) [![gen_shared_memory package checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package.yml) [![gen_shared_memory interface checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml) [![gen_shared_memory isp checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_isp_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_isp_checker.yml) [![gen_shared_memory srp checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_srp_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_srp_checker.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/gen_shared_memory.svg)](https://github.com/vroncevic/gen_shared_memory/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/gen_shared_memory.svg)](https://github.com/vroncevic/gen_shared_memory/graphs/contributors)
+[![gen_shared_memory python checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_python_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_python_checker.yml) [![gen_shared_memory package checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package_checker.yml) [![gen_shared_memory interface checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml) [![gen_shared_memory isp checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_isp_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_isp_checker.yml) [![gen_shared_memory srp checker](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_srp_checker.yml/badge.svg)](https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_srp_checker.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/gen_shared_memory.svg)](https://github.com/vroncevic/gen_shared_memory/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/gen_shared_memory.svg)](https://github.com/vroncevic/gen_shared_memory/graphs/contributors)
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -43,7 +42,6 @@ Used next development environment
 Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -69,28 +67,11 @@ cd gen_shared_memory-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/gen_shared_memory-*-py3-none-any.whl
 rm -f get-pip.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/gen_shared_memory/releases)** download and extract release archive.
-
-To install **gen_shared_memory** locate and run setup.py with arguments
-
-```bash
-tar xvzf gen_shared_memory-x.y.z.tar.gz
-cd gen_shared_memory-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -197,21 +178,21 @@ Tool structure
 | `gen_shared_memory/core/service/engine.py` | 27 | 0 | 100%|
 | `gen_shared_memory/core/service/iservice.py` | 14 | 0 | 100%|
 | `gen_shared_memory/core/service/isubprocessor.py` | 14 | 0 | 100%|
-| `gen_shared_memory/engine.py` | 57 | 0 | 100%|
+| `gen_shared_memory/engine.py` | 58 | 0 | 100%|
 | `gen_shared_memory/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/engine.py` | 38 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/icli.py` | 14 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/bundle.py` | 22 | 0 | 100%|
-| `gen_shared_memory/infrastructure/cli/setup/dep_validator.py` | 36 | 0 | 100%|
+| `gen_shared_memory/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/dependencies.py` | 18 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/factory.py` | 35 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/keys.py` | 26 | 0 | 100%|
-| `gen_shared_memory/infrastructure/cli/setup/opt_validator.py` | 36 | 0 | 100%|
+| `gen_shared_memory/infrastructure/cli/setup/opt_validator.py` | 37 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/options.py` | 15 | 0 | 100%|
 | `gen_shared_memory/infrastructure/cli/setup/registry.py` | 24 | 0 | 100%|
-| `gen_shared_memory/infrastructure/cli/setup/validator.py` | 43 | 0 | 100%|
+| `gen_shared_memory/infrastructure/cli/setup/validator.py` | 44 | 0 | 100%|
 | `gen_shared_memory/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `gen_shared_memory/infrastructure/command/command.py` | 16 | 0 | 100%|
 | `gen_shared_memory/infrastructure/command/gen_shared_memory_command_definition.py` | 24 | 0 | 100%|
@@ -221,15 +202,15 @@ Tool structure
 | `gen_shared_memory/infrastructure/subprocessor.py` | 57 | 0 | 100%|
 | `gen_shared_memory/setup/__init__.py` | 9 | 0 | 100%|
 | `gen_shared_memory/setup/bundle.py` | 23 | 0 | 100%|
-| `gen_shared_memory/setup/dep_validator.py` | 36 | 0 | 100%|
+| `gen_shared_memory/setup/dep_validator.py` | 37 | 0 | 100%|
 | `gen_shared_memory/setup/dependencies.py` | 19 | 0 | 100%|
-| `gen_shared_memory/setup/factory.py` | 48 | 0 | 100%|
+| `gen_shared_memory/setup/factory.py` | 49 | 0 | 100%|
 | `gen_shared_memory/setup/keys.py` | 27 | 0 | 100%|
-| `gen_shared_memory/setup/opt_validator.py` | 34 | 0 | 100%|
+| `gen_shared_memory/setup/opt_validator.py` | 35 | 0 | 100%|
 | `gen_shared_memory/setup/options.py` | 12 | 0 | 100%|
 | `gen_shared_memory/setup/registry.py` | 32 | 0 | 100%|
-| `gen_shared_memory/setup/validator.py` | 48 | 0 | 100%|
-| **Total** | 941 | 0 | 100% |
+| `gen_shared_memory/setup/validator.py` | 49 | 0 | 100%|
+| **Total** | 949 | 0 | 100% |
 
 </details>
 
@@ -270,7 +251,7 @@ More documentation and info at
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2018 - 2026 by [vroncevic.github.io/gen_shared_memory](https://vroncevic.github.io/gen_shared_memory)
+Copyright (C) 2018 - 2027 by [vroncevic.github.io/gen_shared_memory](https://vroncevic.github.io/gen_shared_memory)
 
 **gen_shared_memory** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

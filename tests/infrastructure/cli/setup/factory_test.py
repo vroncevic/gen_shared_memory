@@ -41,4 +41,4 @@ class TestCLIBundleFactory(TestCase):
         self.assertIsInstance(bundle, CLIBundle)
 
     def test_get_version(self) -> None:
-        self.assertEqual(CLIBundleFactory.get_version(), '2.0.0')
+        self.assertEqual(CLIBundleFactory.get_version(), '2.0.1')
