@@ -15,7 +15,7 @@ other information that should be provided before the modules are installed.
    :target: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_python_checker.yml
 
 .. |gen_shared_memory python package| image:: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package.yml
+   :target: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_package_checker.yml
 
 .. |gen_shared_memory interface checker| image:: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/gen_shared_memory/actions/workflows/gen_shared_memory_interface_checker.yml
@@ -61,10 +61,13 @@ To install this set of modules type the following
     tar xvzf gen_shared_memory-x.y.z.tar.gz
     cd gen_shared_memory-x.y.z/
     # python3
+    wget https://bootstrap.pypa.io/get-pip.py
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
-    python3 setup.py install_lib
-    python3 setup.py install_egg_info
-    python3 setup.py install_data
+    python3 -m build --no-isolation --wheel
+    pip3 install ./dist/gen_shared_memory-*-py3-none-any.whl
+    rm -f get-pip.py
 
 You can use Docker to create image/container, or You can use pip to install
 
@@ -158,7 +161,7 @@ Code structure
 .. |license: apache 2.0| image:: https://img.shields.io/badge/license-apache%202.0-blue.svg
    :target: https://opensource.org/licenses/apache-2.0
 
-Copyright (C) 2018 - 2026 by `vroncevic.github.io/gen_shared_memory <https://vroncevic.github.io/gen_shared_memory>`_
+Copyright (C) 2018 - 2027 by `vroncevic.github.io/gen_shared_memory <https://vroncevic.github.io/gen_shared_memory>`_
 
 **gen_shared_memory** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

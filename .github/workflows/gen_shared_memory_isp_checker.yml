@@ -8,13 +8,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'gen_shared_memory/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_shared_memory/**/*.py'
-      - 'setup.py'
-
 jobs:
   isp_gate:
     runs-on: ubuntu-latest

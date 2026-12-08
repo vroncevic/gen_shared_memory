@@ -72,4 +72,4 @@ class TestGenSharedMemoryBundleRegistry(TestCase):
             GenSharedMemoryBundleRegistry.create_bundle(None)
 
     def test_get_version(self) -> None:
-        self.assertEqual(GenSharedMemoryBundleRegistry.get_version(), '2.0.0')
+        self.assertEqual(GenSharedMemoryBundleRegistry.get_version(), '2.0.1')

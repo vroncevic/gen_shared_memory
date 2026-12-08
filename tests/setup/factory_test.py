@@ -32,4 +32,4 @@ class TestGenSharedMemoryBundleFactory(TestCase):
             GenSharedMemoryBundleFactory.create_bundle(options)
 
     def test_get_version(self) -> None:
-        self.assertEqual(GenSharedMemoryBundleFactory.get_version(), '2.0.0')
+        self.assertEqual(GenSharedMemoryBundleFactory.get_version(), '2.0.1')
